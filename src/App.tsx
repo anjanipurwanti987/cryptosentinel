@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import { LiveScanner } from './components/LiveScanner'
 import {
   Activity,
   AlertTriangle,
@@ -114,8 +115,9 @@ function Navbar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileO
           </div>
 
           <div className="hidden md:flex items-center gap-6">
-            <a href="#dashboard" className="text-gray-300 hover:text-emerald-400 transition-colors text-sm font-medium">Dashboard</a>
+            <a href="#scanner" className="text-gray-300 hover:text-emerald-400 transition-colors text-sm font-medium">Live Scanner</a>
             <a href="#agents" className="text-gray-300 hover:text-emerald-400 transition-colors text-sm font-medium">AI Agents</a>
+            <a href="#dashboard" className="text-gray-300 hover:text-emerald-400 transition-colors text-sm font-medium">Dashboard</a>
             <a href="#whales" className="text-gray-300 hover:text-emerald-400 transition-colors text-sm font-medium">Whale Tracker</a>
             <a href="#wallets" className="text-gray-300 hover:text-emerald-400 transition-colors text-sm font-medium">Wallets</a>
           </div>
@@ -140,8 +142,9 @@ function Navbar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileO
       {mobileOpen && (
         <div className="md:hidden nav-sentinel border-t border-emerald-500/10">
           <div className="px-4 py-4 space-y-3">
-            <a href="#dashboard" className="block text-gray-300 hover:text-emerald-400 py-2" onClick={() => setMobileOpen(false)}>Dashboard</a>
+            <a href="#scanner" className="block text-gray-300 hover:text-emerald-400 py-2" onClick={() => setMobileOpen(false)}>Live Scanner</a>
             <a href="#agents" className="block text-gray-300 hover:text-emerald-400 py-2" onClick={() => setMobileOpen(false)}>AI Agents</a>
+            <a href="#dashboard" className="block text-gray-300 hover:text-emerald-400 py-2" onClick={() => setMobileOpen(false)}>Dashboard</a>
             <a href="#whales" className="block text-gray-300 hover:text-emerald-400 py-2" onClick={() => setMobileOpen(false)}>Whale Tracker</a>
             <a href="#wallets" className="block text-gray-300 hover:text-emerald-400 py-2" onClick={() => setMobileOpen(false)}>Wallets</a>
             <button className="w-full px-4 py-2 rounded-xl btn-glow text-sm font-semibold flex items-center justify-center gap-2">
@@ -754,6 +757,7 @@ function App() {
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden">
       <Navbar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
       <HeroSection />
+      <LiveScanner />
       <AIAgentsSection />
       <DashboardSection />
       <WhaleTrackerSection />
